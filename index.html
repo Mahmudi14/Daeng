@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#4B1B22" />
+    <meta
+      name="description"
+      content="Daeng — layanan parafrase, revisi dan penyuntingan dokumen, serta desain PowerPoint. Konsultasikan kebutuhan Anda melalui WhatsApp."
+    />
+    <title>Daeng — Teman untuk karya yang lebih baik.</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%234B1B22'/%3E%3Ctext x='15' y='47' font-family='Georgia' font-size='45' fill='%23F3E9DC'%3Ed.%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --wine: #4b1b22;
+        --red: #7a1f2b;
+        --rust: #a44a3f;
+        --sand: #d2b48c;
+        --cream: #f3e9dc;
+        --paper: #fcf8f2;
+        --ink: #3c2828;
+        --muted: #725b58;
+        --line: #e4d4c2;
+        --serif: Georgia, "Times New Roman", serif;
+        --sans: Arial, Helvetica, sans-serif;
+        --max: 1180px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 100px;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--ink);
+        background: var(--paper);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--rust);
+        outline-offset: 5px;
+      }
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 400;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        line-height: 1.06;
+        letter-spacing: -0.045em;
+        color: var(--wine);
+      }
+      h1 {
+        font-size: clamp(3.1rem, 6vw, 5.6rem);
+      }
+      h2 {
+        font-size: clamp(2.4rem, 4.6vw, 4rem);
+      }
+      h3 {
+        font-size: 1.35rem;
+        line-height: 1.3;
+        font-weight: 600;
+        color: var(--wine);
+      }
+      .wrap {
+        width: min(var(--max), calc(100% - 64px));
+        margin: auto;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--red);
+      }
+      .eyebrow:before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: currentColor;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border-radius: 7px;
+        padding: 13px 20px;
+        min-height: 49px;
+        font-size: 0.86rem;
+        font-weight: 700;
+        line-height: 1.25;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+        border: 1px solid transparent;
+        cursor: pointer;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      .primary {
+        background: var(--red);
+        color: var(--cream);
+      }
+      .primary:hover {
+        background: var(--wine);
+      }
+      .outline {
+        border-color: #ac8e81;
+        color: var(--wine);
+      }
+      .outline:hover {
+        background: #ebddcb;
+      }
+      .icon {
+        width: 19px;
+        height: 19px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: baseline;
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 2.45rem;
+        line-height: 1;
+        letter-spacing: -0.095em;
+        color: var(--wine);
+      }
+      .brand span {
+        color: var(--rust);
+        margin-left: 2px;
+      }
+      .topbar {
+        background: var(--wine);
+        color: var(--cream);
+        font-size: 0.73rem;
+        text-align: center;
+        letter-spacing: 0.025em;
+        padding: 7px 18px;
+      }
+      .topbar a {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        margin-left: 6px;
+      }
+      .header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(252, 248, 242, 0.97);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .navlinks a:hover,
+      .navlinks a:focus {
+        color: var(--red);
+      }
+      .menu {
+        display: none;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 9px;
+        color: var(--wine);
+      }
+      .hero {
+        background: var(--cream);
+        overflow: hidden;
+        position: relative;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.03fr 0.97fr;
+        gap: 30px;
+        align-items: center;
+        min-height: 570px;
+        padding: 65px 0 55px;
+      }
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+      }
+      .hero h1 {
+        margin: 22px 0 22px;
+      }
+      .hero h1 em {
+        color: var(--rust);
+        font-weight: 400;
+      }
+      .hero-copy > p {
+        max-width: 480px;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 11px;
+        margin: 28px 0 20px;
+      }
+      .hint {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+      .hint .icon {
+        width: 16px;
+        height: 16px;
+        color: var(--red);
+      }
+      .hero-art {
+        min-width: 0;
+        position: relative;
+      }
+      .hero-art svg {
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 12px 22px #4b1b2209);
+      }
+      .audience {
+        background: var(--wine);
+        color: var(--cream);
+      }
+      .audience .wrap {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+      }
+      .audience .tag {
+        color: var(--sand);
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-weight: 700;
+      }
+      .audience .who {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 3vw, 43px);
+        font-size: 0.93rem;
+      }
+      .who span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+      .who .icon {
+        color: var(--sand);
+        width: 17px;
+      }
+      .section {
+        padding: 90px 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 25px;
+        margin-bottom: 38px;
+      }
+      .section-head h2 {
+        margin: 12px 0 0;
+      }
+      .section-head > p {
+        max-width: 365px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .service {
+        border: 1px solid var(--line);
+        background: #fffdf9;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .service:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 13px 30px #4b1b220b;
+      }
+      .service-visual {
+        height: 170px;
+        position: relative;
+        overflow: hidden;
+        background: #e9d9c6;
+      }
+      .service:nth-child(2) .service-visual {
+        background: #e5c7bc;
+      }
+      .service:nth-child(3) .service-visual {
+        background: #d8b7a5;
+      }
+      .service-visual svg {
+        width: 100%;
+        height: 100%;
+      }
+      .number {
+        position: absolute;
+        top: 15px;
+        left: 17px;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: 1.15rem;
+      }
+      .service-content {
+        padding: 25px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .service-content p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        margin: 11px 0 15px;
+      }
+      .service-content ul {
+        padding: 0;
+        margin: 0 0 23px;
+        list-style: none;
+        font-size: 0.83rem;
+        display: grid;
+        gap: 7px;
+      }
+      .service-content li:before {
+        content: "✓";
+        color: var(--rust);
+        margin-right: 9px;
+        font-weight: 700;
+      }
+      .service-content .service-link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        padding-top: 15px;
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        font-size: 0.86rem;
+        color: var(--red);
+        font-weight: 700;
+      }
+      .service-link:hover {
+        color: var(--wine);
+      }
+      .process {
+        background: var(--cream);
+      }
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 22px;
+      }
+      .step {
+        border-top: 1px solid #bfa58b;
+        padding: 22px 12px 0 0;
+      }
+      .step .step-no {
+        font: 2.5rem/1 var(--serif);
+        color: var(--rust);
+        display: block;
+        margin-bottom: 20px;
+      }
+      .step h3 {
+        font-size: 1.08rem;
+      }
+      .step p {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+      .values-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 80px;
+        align-items: start;
+      }
+      .values h2 {
+        margin: 14px 0 20px;
+      }
+      .values .intro {
+        color: var(--muted);
+        max-width: 390px;
+      }
+      .value-list {
+        display: grid;
+        gap: 0;
+      }
+      .value {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 15px;
+        border-bottom: 1px solid var(--line);
+        padding: 17px 0;
+      }
+      .value:first-child {
+        padding-top: 0;
+      }
+      .value-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 9px;
+        background: var(--cream);
+        color: var(--red);
+        display: grid;
+        place-items: center;
+      }
+      .value-icon .icon {
+        width: 22px;
+        height: 22px;
+      }
+      .value h3 {
+        font-size: 1.1rem;
+      }
+      .value p {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin-top: 4px;
+      }
+      .faq {
+        background: #f5ede3;
+      }
+      .faq-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 80px;
+      }
+      .faq h2 {
+        margin: 14px 0 16px;
+      }
+      .faq .intro {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .questions {
+        border-top: 1px solid #d7c2ae;
+      }
+      .questions details {
+        border-bottom: 1px solid #d7c2ae;
+      }
+      .questions summary {
+        list-style: none;
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--wine);
+        font-size: 0.96rem;
+        padding: 19px 38px 19px 0;
+        position: relative;
+      }
+      .questions summary::-webkit-details-marker {
+        display: none;
+      }
+      .questions summary:after {
+        content: "+";
+        position: absolute;
+        right: 2px;
+        top: 16px;
+        font-size: 1.35rem;
+        font-weight: 400;
+        color: var(--rust);
+      }
+      .questions details[open] summary:after {
+        content: "−";
+      }
+      .questions details p {
+        padding: 0 25px 20px 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+      .cta {
+        padding: 65px 0;
+        background: var(--paper);
+      }
+      .cta-panel {
+        background: var(--wine);
+        border-radius: 15px;
+        color: var(--cream);
+        padding: 53px 55px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+        position: relative;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .cta-panel:after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -55px;
+        top: -120px;
+        width: 400px;
+        height: 400px;
+        border: 1px solid #d2b48c44;
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 35px #d2b48c0b,
+          0 0 0 70px #d2b48c0b,
+          0 0 0 105px #d2b48c0b;
+      }
+      .cta-panel .eyebrow {
+        color: var(--sand);
+      }
+      .cta-panel h2 {
+        color: var(--cream);
+        font-size: clamp(2.1rem, 4vw, 3.7rem);
+        margin: 12px 0;
+      }
+      .cta-panel p {
+        color: #e1c9ba;
+        font-size: 0.94rem;
+      }
+      .cta-panel .btn {
+        background: var(--sand);
+        color: var(--wine);
+        white-space: nowrap;
+      }
+      .cta-panel .btn:hover {
+        background: var(--cream);
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 35px 0 23px;
+      }
+      .foot {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr 1fr;
+        gap: 25px;
+      }
+      .foot .brand {
+        margin-bottom: 10px;
+      }
+      .foot p,
+      .foot a:not(.brand) {
+        font-size: 0.83rem;
+        color: var(--muted);
+      }
+      .foot h3 {
+        font-size: 0.85rem;
+        margin: 7px 0 10px;
+      }
+      .foot nav {
+        display: grid;
+        gap: 4px;
+        justify-items: start;
+      }
+      .foot a:hover {
+        color: var(--red);
+      }
+      .bottom {
+        margin-top: 27px;
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+        font-size: 0.73rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .floating {
+        position: fixed;
+        right: 23px;
+        bottom: 23px;
+        z-index: 30;
+        background: var(--red);
+        color: var(--cream);
+        border: 1px solid #f3e9dc80;
+        box-shadow: 0 6px 22px #4b1b2233;
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        display: grid;
+        place-items: center;
+        transition: transform 0.2s;
+      }
+      .floating:hover {
+        transform: translateY(-3px);
+      }
+      .floating .icon {
+        width: 26px;
+        height: 26px;
+      }
+      .skip {
+        position: absolute;
+        left: 10px;
+        top: -100px;
+        background: var(--wine);
+        color: white;
+        z-index: 100;
+        padding: 10px;
+      }
+      .skip:focus {
+        top: 10px;
+      }
+      @media (max-width: 900px) {
+        .navlinks {
+          gap: 17px;
+        }
+        .hero-inner {
+          min-height: 0;
+          padding: 55px 0;
+          gap: 10px;
+        }
+        .hero h1 {
+          font-size: clamp(2.8rem, 6.5vw, 4.5rem);
+        }
+        .audience .who {
+          gap: 15px;
+          font-size: 0.8rem;
+        }
+        .section {
+          padding: 65px 0;
+        }
+        .services-grid {
+          gap: 12px;
+        }
+        .service-content {
+          padding: 17px;
+        }
+        .service-visual {
+          height: 140px;
+        }
+        .values-grid,
+        .faq-grid {
+          gap: 35px;
+        }
+        .steps {
+          gap: 15px;
+        }
+        .cta-panel {
+          padding: 38px;
+        }
+      }
+      @media (max-width: 680px) {
+        .wrap {
+          width: calc(100% - 36px);
+        }
+        .topbar {
+          font-size: 0.66rem;
+        }
+        .nav {
+          height: 65px;
+          gap: 10px;
+        }
+        .brand {
+          font-size: 2.15rem;
+        }
+        .nav > .btn {
+          margin-left: auto;
+          font-size: 0.72rem;
+          padding: 10px 12px;
+          min-height: 40px;
+        }
+        .nav > .btn .icon {
+          display: none;
+        }
+        .menu {
+          display: block;
+        }
+        .navlinks {
+          display: none;
+          position: absolute;
+          top: 65px;
+          left: 0;
+          right: 0;
+          background: var(--paper);
+          padding: 12px 18px 20px;
+          border-bottom: 1px solid var(--line);
+          box-shadow: 0 12px 20px #4b1b2209;
+        }
+        .navlinks.open {
+          display: grid;
+          gap: 0;
+        }
+        .navlinks a {
+          padding: 12px 5px;
+          border-bottom: 1px solid var(--line);
+        }
+        .hero-inner {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 42px 0 25px;
+        }
+        .hero h1 {
+          font-size: clamp(3rem, 12vw, 4.3rem);
+          margin: 16px 0 17px;
+        }
+        .hero-copy > p {
+          font-size: 0.96rem;
+        }
+        .actions {
+          margin: 23px 0 15px;
+          gap: 8px;
+        }
+        .actions .btn {
+          font-size: 0.78rem;
+          padding: 12px 14px;
+        }
+        .hero-art {
+          max-width: 460px;
+          width: 100%;
+          margin: auto;
+        }
+        .audience .wrap {
+          display: block;
+          padding: 18px 0;
+        }
+        .audience .who {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px 15px;
+          margin-top: 10px;
+        }
+        .section {
+          padding: 55px 0;
+        }
+        .section-head {
+          display: block;
+          margin-bottom: 24px;
+        }
+        .section-head > p {
+          margin-top: 13px;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        .service-visual {
+          height: 155px;
+        }
+        .service-content {
+          padding: 22px;
+        }
+        .steps {
+          grid-template-columns: 1fr 1fr;
+          gap: 23px 15px;
+        }
+        .step .step-no {
+          margin-bottom: 12px;
+        }
+        .values-grid,
+        .faq-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .cta {
+          padding: 40px 0;
+        }
+        .cta-panel {
+          display: block;
+          padding: 29px 24px;
+        }
+        .cta-panel .btn {
+          margin-top: 23px;
+        }
+        .foot {
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+        .foot > div:first-child {
+          grid-column: 1/-1;
+        }
+        .bottom {
+          display: block;
+        }
+        .floating {
+          width: 48px;
+          height: 48px;
+          right: 14px;
+          bottom: 14px;
+        }
+        .floating .icon {
+          width: 23px;
+          height: 23px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *:before,
+        *:after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      aria-hidden="true"
+    >
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="wa" viewBox="0 0 24 24">
+          <path
+            d="M20.7 11.6a8.7 8.7 0 0 1-13 7.6L3 20.5l1.3-4.6a8.7 8.7 0 1 1 16.4-4.3Z"
+          />
+          <path
+            d="M8.1 7.6c.4-.4.8-.3 1 .1l1 2c.2.4-.4 1.1-.7 1.4.8 1.6 1.8 2.6 3.5 3.3.3-.4.9-1.2 1.3-1l2 .9c.4.2.4.6.2 1-.4 1-1.3 1.5-2.5 1.2-3.6-.8-6.5-3.8-6.7-6.6-.1-1 .4-1.8.9-2.3Z"
+          />
+        </symbol>
+        <symbol id="check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m8 12 3 3 5-6" />
+        </symbol>
+        <symbol id="cap" viewBox="0 0 24 24">
+          <path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path
+            d="M12 6c-3-3-6-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-4-1-7-1-10 2Zm0 0v15"
+          />
+        </symbol>
+        <symbol id="brief" viewBox="0 0 24 24">
+          <rect x="3" y="7" width="18" height="14" rx="2" />
+          <path d="M8 7V4h8v3M3 12h18m-9 0v3" />
+        </symbol>
+        <symbol id="people" viewBox="0 0 24 24">
+          <circle cx="9" cy="7" r="3" />
+          <path
+            d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 4a5 5 0 0 1 3 5v2"
+          />
+        </symbol>
+        <symbol id="chat" viewBox="0 0 24 24">
+          <path d="M20 11a8 8 0 0 1-8 8H4l2-4a8 8 0 1 1 14-4Z" />
+          <path d="M8 11h8m-8 3h5" />
+        </symbol>
+        <symbol id="target" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="5" />
+          <circle cx="12" cy="12" r="1" />
+        </symbol>
+        <symbol id="file" viewBox="0 0 24 24">
+          <path d="M14 2H5v20h14V7l-5-5Zm0 0v5h5M8 12h8m-8 4h8" />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Langsung ke isi</a>
+    <div class="topbar">
+      Layanan akademik & kreatif untuk berbagai kebutuhan.
+      <a href="#layanan">Kenali layanan kami ↗</a>
+    </div>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="#beranda" aria-label="Daeng, beranda"
+          >Daeng<span>.</span></a
+        >
+        <nav class="navlinks" id="navlinks" aria-label="Navigasi utama">
+          <a href="#beranda">Beranda</a><a href="#layanan">Layanan</a
+          ><a href="#cara-pesan">Cara Pesan</a><a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn primary" data-wa="umum" href="https://wa.me/6289519486851"
+          ><svg class="icon"><use href="#wa" /></svg>Konsultasi Sekarang</a
+        ><button
+          class="menu"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navlinks"
+        >
+          <svg class="icon"><use href="#menu" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" id="beranda">
+        <div class="wrap hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">Academic & creative services</div>
+            <h1>Teman untuk karya yang <em>lebih baik.</em></h1>
+            <p>
+              Dari tulisan yang perlu dirapikan hingga presentasi yang ingin
+              tampil lebih meyakinkan. Daeng hadir untuk membantu Anda
+              menyempurnakan karya.
+            </p>
+            <div class="actions">
+              <a
+                class="btn primary"
+                data-wa="umum"
+                href="https://wa.me/6289519486851"
+                ><svg class="icon"><use href="#wa" /></svg>Konsultasi via
+                WhatsApp<svg class="icon"><use href="#arrow" /></svg></a
+              ><a class="btn outline" href="#layanan">Jelajahi layanan</a>
+            </div>
+            <div class="hint">
+              <svg class="icon"><use href="#check" /></svg>Tanpa daftar akun.
+              Langsung hubungi kami.
+            </div>
+          </div>
+          <div class="hero-art">
+            <svg
+              viewBox="0 0 540 480"
+              role="img"
+              aria-label="Ilustrasi dokumen yang sedang disunting dan presentasi PowerPoint"
+            >
+              <defs>
+                <pattern
+                  id="dots"
+                  width="14"
+                  height="14"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="2" cy="2" r="1" fill="#A44A3F" opacity=".24" />
+                </pattern>
+                <filter
+                  id="shadow"
+                  x="-35%"
+                  y="-35%"
+                  width="180%"
+                  height="180%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="12"
+                    stdDeviation="12"
+                    flood-color="#4B1B22"
+                    flood-opacity=".17"
+                  />
+                </filter>
+              </defs>
+              <circle cx="275" cy="235" r="202" fill="#e5d1b9" />
+              <circle
+                cx="275"
+                cy="235"
+                r="220"
+                fill="none"
+                stroke="#D2B48C"
+                stroke-dasharray="3 7"
+              />
+              <path
+                d="M44 74h94v92H44zM405 327h91v104h-91z"
+                fill="url(#dots)"
+              />
+              <g
+                transform="translate(107 66) rotate(-11 114 160)"
+                filter="url(#shadow)"
+              >
+                <rect width="228" height="316" rx="12" fill="#4B1B22" />
+                <rect
+                  x="11"
+                  y="-8"
+                  width="228"
+                  height="316"
+                  rx="11"
+                  fill="#fffdf7"
+                />
+                <path d="M26 7h198v31H26z" fill="#F3E9DC" />
+                <text
+                  x="39"
+                  y="27"
+                  font-family="Arial"
+                  font-size="10"
+                  font-weight="bold"
+                  letter-spacing="1.4"
+                  fill="#7A1F2B"
+                >
+                  DOKUMEN / EDITORIAL
+                </text>
+                <text
+                  x="38"
+                  y="68"
+                  font-family="Georgia"
+                  font-size="22"
+                  fill="#4B1B22"
+                >
+                  Make words
+                </text>
+                <text
+                  x="38"
+                  y="94"
+                  font-family="Georgia"
+                  font-size="22"
+                  font-style="italic"
+                  fill="#A44A3F"
+                >
+                  work better.
+                </text>
+                <g fill="#D2B48C">
+                  <rect x="38" y="116" width="160" height="5" rx="2" />
+                  <rect x="38" y="131" width="143" height="5" rx="2" />
+                  <rect x="38" y="146" width="164" height="5" rx="2" />
+                  <rect x="38" y="161" width="112" height="5" rx="2" />
+                  <rect x="38" y="196" width="160" height="5" rx="2" />
+                  <rect x="38" y="211" width="145" height="5" rx="2" />
+                  <rect x="38" y="226" width="159" height="5" rx="2" />
+                  <rect x="38" y="241" width="96" height="5" rx="2" />
+                </g>
+                <path
+                  d="m34 153 174 0M32 166l10 8 20-22"
+                  fill="none"
+                  stroke="#A44A3F"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="38"
+                  y="270"
+                  width="53"
+                  height="12"
+                  rx="3"
+                  fill="#7A1F2B"
+                  opacity=".85"
+                />
+              </g>
+              <g
+                transform="translate(234 192) rotate(9 125 100)"
+                filter="url(#shadow)"
+              >
+                <rect
+                  x="0"
+                  y="0"
+                  width="248"
+                  height="180"
+                  rx="11"
+                  fill="#7A1F2B"
+                />
+                <rect
+                  x="10"
+                  y="10"
+                  width="228"
+                  height="156"
+                  rx="5"
+                  fill="#4B1B22"
+                />
+                <rect
+                  x="22"
+                  y="22"
+                  width="204"
+                  height="132"
+                  rx="3"
+                  fill="#F3E9DC"
+                />
+                <text
+                  x="34"
+                  y="41"
+                  font-size="7"
+                  font-family="Arial"
+                  letter-spacing="1.1"
+                  font-weight="bold"
+                  fill="#A44A3F"
+                >
+                  PRESENTATION DESIGN
+                </text>
+                <text
+                  x="34"
+                  y="66"
+                  font-size="16"
+                  font-family="Georgia"
+                  fill="#4B1B22"
+                >
+                  Ideas with
+                </text>
+                <text
+                  x="34"
+                  y="84"
+                  font-size="16"
+                  font-family="Georgia"
+                  font-style="italic"
+                  fill="#4B1B22"
+                >
+                  impact.
+                </text>
+                <rect
+                  x="34"
+                  y="100"
+                  width="66"
+                  height="3"
+                  rx="1"
+                  fill="#A44A3F"
+                />
+                <rect
+                  x="34"
+                  y="110"
+                  width="50"
+                  height="3"
+                  rx="1"
+                  fill="#D2B48C"
+                />
+                <path
+                  d="M139 126V87h15v39zm20 0V67h15v59zm20 0V46h15v80z"
+                  fill="#A44A3F"
+                />
+                <path d="M133 127h68" stroke="#7A1F2B" />
+                <path d="M0 170h248l17 13H-17z" fill="#4B1B22" />
+                <rect
+                  x="99"
+                  y="173"
+                  width="49"
+                  height="3"
+                  rx="1"
+                  fill="#D2B48C"
+                />
+              </g>
+              <g transform="translate(55 325)" filter="url(#shadow)">
+                <rect width="149" height="58" rx="10" fill="#fffdf7" />
+                <circle cx="28" cy="29" r="15" fill="#7A1F2B" />
+                <path
+                  d="m21 29 5 5 9-11"
+                  stroke="#F3E9DC"
+                  stroke-width="2.5"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+                <text
+                  x="50"
+                  y="26"
+                  font-family="Arial"
+                  font-weight="bold"
+                  font-size="11"
+                  fill="#4B1B22"
+                >
+                  Lebih terarah
+                </text>
+                <text
+                  x="50"
+                  y="40"
+                  font-family="Arial"
+                  font-size="9"
+                  fill="#725b58"
+                >
+                  Lebih terstruktur
+                </text>
+              </g>
+              <g fill="#7A1F2B">
+                <path d="M434 83l4 12 12 4-12 4-4 12-4-12-12-4 12-4z" />
+                <path d="M474 139l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+      <div class="audience">
+        <div class="wrap">
+          <div class="tag">Untuk siapa saja</div>
+          <div class="who">
+            <span
+              ><svg class="icon"><use href="#cap" /></svg>Mahasiswa</span
+            ><span
+              ><svg class="icon"><use href="#book" /></svg>Akademisi</span
+            ><span
+              ><svg class="icon"><use href="#brief" /></svg>Profesional</span
+            ><span
+              ><svg class="icon"><use href="#people" /></svg>Umum</span
+            >
+          </div>
+        </div>
+      </div>
+      <section class="section" id="layanan">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">01 / Layanan kami</div>
+              <h2>Apa yang bisa kami bantu?</h2>
+            </div>
+            <p>
+              Tiga layanan, satu tempat. Pilih kebutuhan Anda dan diskusikan
+              detailnya langsung bersama Daeng.
+            </p>
+          </div>
+          <div class="services-grid">
+            <article class="service">
+              <div class="service-visual">
+                <span class="number">01.</span
+                ><svg viewBox="0 0 320 170" aria-hidden="true">
+                  <circle cx="174" cy="91" r="69" fill="#D2B48C" opacity=".6" />
+                  <g transform="translate(108 17) rotate(-9 60 70)">
+                    <rect width="119" height="139" rx="6" fill="#4B1B22" />
+                    <rect
+                      x="5"
+                      y="-4"
+                      width="119"
+                      height="139"
+                      rx="5"
+                      fill="#fffaf2"
+                    />
+                    <rect
+                      x="20"
+                      y="13"
+                      width="65"
+                      height="8"
+                      rx="2"
+                      fill="#7A1F2B"
+                    />
+                    <path
+                      d="M20 35h83m-83 12h65m-65 12h79m-79 12h70m-70 24h83m-83 12h55"
+                      stroke="#D2B48C"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                  <g transform="translate(205 72) rotate(35)">
+                    <rect width="13" height="71" rx="4" fill="#A44A3F" />
+                    <path d="m0 68 6.5 14L13 68" fill="#4B1B22" />
+                    <rect y="7" width="13" height="5" fill="#D2B48C" />
+                  </g>
+                  <path
+                    d="m75 108 12 6-12 6m-6-6h16"
+                    fill="none"
+                    stroke="#7A1F2B"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="service-content">
+                <h3>Parafrase Dokumen</h3>
+                <p>
+                  Perjelas tulisan dengan pilihan kata dan susunan kalimat yang
+                  lebih natural, tanpa mengubah makna utama.
+                </p>
+                <ul>
+                  <li>Tugas, artikel, dan berbagai jenis dokumen</li>
+                  <li>Perbaikan alur dan kejelasan kalimat</li>
+                  <li>Mempertahankan makna serta rujukan</li>
+                </ul>
+                <a
+                  class="service-link"
+                  data-wa="parafrase"
+                  href="https://wa.me/6289519486851"
+                  >Konsultasi parafrase<svg class="icon">
+                    <use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="service">
+              <div class="service-visual">
+                <span class="number">02.</span
+                ><svg viewBox="0 0 320 170" aria-hidden="true">
+                  <circle
+                    cx="167"
+                    cy="90"
+                    r="69"
+                    fill="#A44A3F"
+                    opacity=".22"
+                  />
+                  <g transform="translate(91 22) rotate(-8 69 63)">
+                    <rect width="128" height="132" rx="5" fill="#7A1F2B" />
+                    <rect
+                      x="8"
+                      y="-5"
+                      width="128"
+                      height="132"
+                      rx="5"
+                      fill="#fffaf2"
+                    />
+                    <rect
+                      x="23"
+                      y="12"
+                      width="69"
+                      height="7"
+                      rx="2"
+                      fill="#4B1B22"
+                    />
+                    <path
+                      d="M23 35h91m-91 14h73m-73 14h90m-90 14h57m-57 24h75"
+                      stroke="#D2B48C"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="m17 43 6 7 9-13m-15 28 6 7 9-13"
+                      stroke="#A44A3F"
+                      stroke-width="2"
+                      fill="none"
+                    />
+                  </g>
+                  <g transform="translate(193 73)">
+                    <circle
+                      cx="21"
+                      cy="22"
+                      r="25"
+                      fill="#F3E9DC"
+                      stroke="#7A1F2B"
+                      stroke-width="5"
+                    />
+                    <path
+                      d="m39 40 23 23"
+                      stroke="#7A1F2B"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="m10 22 8 8 13-17"
+                      fill="none"
+                      stroke="#A44A3F"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div class="service-content">
+                <h3>Revisi & Penyuntingan</h3>
+                <p>
+                  Bantuan menyunting naskah yang sudah Anda susun berdasarkan
+                  catatan revisi dan kebutuhan dokumen.
+                </p>
+                <ul>
+                  <li>Skripsi, tesis, tugas, dan laporan</li>
+                  <li>Tata bahasa, struktur, dan format</li>
+                  <li>Penyesuaian dengan catatan revisi</li>
+                </ul>
+                <a
+                  class="service-link"
+                  data-wa="revisi"
+                  href="https://wa.me/6289519486851"
+                  >Konsultasi revisi<svg class="icon"><use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+            <article class="service">
+              <div class="service-visual">
+                <span class="number">03.</span
+                ><svg viewBox="0 0 320 170" aria-hidden="true">
+                  <circle
+                    cx="173"
+                    cy="90"
+                    r="68"
+                    fill="#7A1F2B"
+                    opacity=".14"
+                  />
+                  <g transform="translate(89 27) rotate(-10 85 55)">
+                    <rect width="161" height="110" rx="7" fill="#4B1B22" />
+                    <rect
+                      x="8"
+                      y="8"
+                      width="145"
+                      height="94"
+                      rx="3"
+                      fill="#F3E9DC"
+                    />
+                    <rect
+                      x="19"
+                      y="19"
+                      width="64"
+                      height="8"
+                      rx="2"
+                      fill="#7A1F2B"
+                    />
+                    <rect
+                      x="19"
+                      y="35"
+                      width="40"
+                      height="4"
+                      rx="2"
+                      fill="#D2B48C"
+                    />
+                    <circle cx="112" cy="57" r="24" fill="#D2B48C" />
+                    <path d="M112 33a24 24 0 0 1 24 24h-24z" fill="#A44A3F" />
+                    <path d="M112 57v24a24 24 0 0 1-24-24z" fill="#7A1F2B" />
+                    <rect
+                      x="19"
+                      y="66"
+                      width="47"
+                      height="4"
+                      rx="2"
+                      fill="#A44A3F"
+                    />
+                    <rect
+                      x="19"
+                      y="77"
+                      width="36"
+                      height="4"
+                      rx="2"
+                      fill="#D2B48C"
+                    />
+                  </g>
+                  <g transform="translate(222 108) rotate(12)">
+                    <rect width="56" height="37" rx="4" fill="#7A1F2B" />
+                    <path
+                      d="M13 28V17h6v11zm10 0V12h6v16zm10 0V7h6v21z"
+                      fill="#F3E9DC"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <div class="service-content">
+                <h3>Desain PPT</h3>
+                <p>
+                  Ubah materi Anda menjadi presentasi yang lebih rapi, menarik
+                  secara visual, dan mudah dipahami audiens.
+                </p>
+                <ul>
+                  <li>Presentasi akademik dan profesional</li>
+                  <li>Layout, tipografi, dan visualisasi</li>
+                  <li>Desain sesuai kebutuhan acara</li>
+                </ul>
+                <a
+                  class="service-link"
+                  data-wa="ppt"
+                  href="https://wa.me/6289519486851"
+                  >Konsultasi desain PPT<svg class="icon">
+                    <use href="#arrow" /></svg
+                ></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section process" id="cara-pesan">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">02 / Cara pemesanan</div>
+              <h2>Empat langkah sederhana.</h2>
+            </div>
+            <p>
+              Semua proses dilakukan melalui WhatsApp, tanpa perlu membuat akun
+              atau mengunggah dokumen ke website.
+            </p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <span class="step-no">01</span>
+              <h3>Hubungi Daeng</h3>
+              <p>
+                Pilih layanan dan ceritakan kebutuhan Anda melalui WhatsApp.
+              </p>
+            </article>
+            <article class="step">
+              <span class="step-no">02</span>
+              <h3>Diskusikan kebutuhan</h3>
+              <p>Kirim materi, catatan revisi, dan target waktu pengerjaan.</p>
+            </article>
+            <article class="step">
+              <span class="step-no">03</span>
+              <h3>Sepakati pengerjaan</h3>
+              <p>Konfirmasi ruang lingkup, biaya, tenggat, dan pembayaran.</p>
+            </article>
+            <article class="step">
+              <span class="step-no">04</span>
+              <h3>Terima hasilnya</h3>
+              <p>
+                Hasil pengerjaan dikirim melalui saluran yang telah disepakati.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section values" id="tentang">
+        <div class="wrap values-grid">
+          <div>
+            <div class="eyebrow">03 / Pendekatan kami</div>
+            <h2>Berangkat dari kebutuhan Anda.</h2>
+            <p class="intro">
+              Setiap dokumen dan presentasi memiliki tujuan berbeda. Karena itu,
+              pekerjaan dimulai dengan memahami apa yang benar-benar Anda
+              butuhkan.
+            </p>
+          </div>
+          <div class="value-list">
+            <article class="value">
+              <div class="value-icon">
+                <svg class="icon"><use href="#chat" /></svg>
+              </div>
+              <div>
+                <h3>Komunikasi langsung</h3>
+                <p>
+                  Diskusikan kebutuhan dan arahan pengerjaan melalui WhatsApp.
+                </p>
+              </div>
+            </article>
+            <article class="value">
+              <div class="value-icon">
+                <svg class="icon"><use href="#target" /></svg>
+              </div>
+              <div>
+                <h3>Disesuaikan dengan kebutuhan</h3>
+                <p>
+                  Biaya, tenggat, dan cakupan pekerjaan dibicarakan sebelum
+                  pengerjaan dimulai.
+                </p>
+              </div>
+            </article>
+            <article class="value">
+              <div class="value-icon">
+                <svg class="icon"><use href="#file" /></svg>
+              </div>
+              <div>
+                <h3>Menghargai karya Anda</h3>
+                <p>
+                  Penyuntingan mendukung kejelasan, kualitas penyajian, dan
+                  keaslian gagasan, dengan tetap menjaga rujukan dan tanggung
+                  jawab penulis.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section faq" id="faq">
+        <div class="wrap faq-grid">
+          <div>
+            <div class="eyebrow">04 / Pertanyaan umum</div>
+            <h2>Ada yang ingin ditanyakan?</h2>
+            <p class="intro">
+              Kenali proses dan ruang lingkup layanan sebelum menghubungi kami.
+            </p>
+          </div>
+          <div class="questions">
+            <details>
+              <summary>Berapa biaya layanan Daeng?</summary>
+              <p>
+                Biaya dibicarakan melalui WhatsApp berdasarkan jenis layanan,
+                jumlah materi, tingkat kesulitan, dan tenggat pengerjaan.
+              </p>
+            </details>
+            <details>
+              <summary>Berapa lama proses pengerjaannya?</summary>
+              <p>
+                Estimasi waktu diberikan setelah materi dan kebutuhan pengerjaan
+                ditinjau. Tenggat akan disepakati sebelum pekerjaan dimulai.
+              </p>
+            </details>
+            <details>
+              <summary>Bagaimana cara mengirim file?</summary>
+              <p>
+                Hubungi Daeng melalui WhatsApp, lalu kirim dokumen, materi
+                presentasi, atau catatan revisi yang relevan sesuai arahan
+                admin.
+              </p>
+            </details>
+            <details>
+              <summary>Apakah bisa untuk kebutuhan non-akademik?</summary>
+              <p>
+                Ya. Anda dapat berkonsultasi untuk berbagai dokumen dan desain
+                presentasi, termasuk kebutuhan pekerjaan, organisasi, serta
+                bisnis.
+              </p>
+            </details>
+            <details>
+              <summary>Bagaimana cara melakukan pembayaran?</summary>
+              <p>
+                Informasi biaya dan instruksi pembayaran disampaikan melalui
+                WhatsApp setelah detail pekerjaan disepakati.
+              </p>
+            </details>
+            <details>
+              <summary>Apakah bisa meminta penyesuaian hasil?</summary>
+              <p>
+                Ketentuan penyesuaian hasil dapat didiskusikan dan disepakati
+                saat konsultasi awal.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section class="cta" id="kontak">
+        <div class="wrap">
+          <div class="cta-panel">
+            <div>
+              <div class="eyebrow">Mari mulai</div>
+              <h2>Sudah siap menyempurnakan karya?</h2>
+              <p>
+                Ceritakan kebutuhan Anda. Kita diskusikan langkah terbaiknya.
+              </p>
+            </div>
+            <a class="btn" data-wa="umum" href="https://wa.me/6289519486851"
+              ><svg class="icon"><use href="#wa" /></svg>Hubungi Daeng<svg
+                class="icon"
+              >
+                <use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <a class="brand" href="#beranda">Daeng<span>.</span></a>
+            <p>
+              Academic & creative services.<br />Teman untuk karya yang lebih
+              baik.
+            </p>
+          </div>
+          <div>
+            <h3>Layanan</h3>
+            <nav aria-label="Layanan footer">
+              <a data-wa="parafrase" href="https://wa.me/6289519486851"
+                >Parafrase Dokumen</a
+              ><a data-wa="revisi" href="https://wa.me/6289519486851"
+                >Revisi & Penyuntingan</a
+              ><a data-wa="ppt" href="https://wa.me/6289519486851"
+                >Desain PPT</a
+              >
+            </nav>
+          </div>
+          <div>
+            <h3>Hubungi kami</h3>
+            <a data-wa="umum" href="https://wa.me/6289519486851"
+              >WhatsApp<br />+62 895-1948-6851</a
+            >
+          </div>
+        </div>
+        <div class="bottom">
+          <span>© <span id="year">2026</span> Daeng. Hak cipta dilindungi.</span
+          ><span>Dibuat untuk karya yang lebih baik.</span>
+        </div>
+      </div>
+    </footer>
+    <a
+      class="floating"
+      data-wa="umum"
+      href="https://wa.me/6289519486851"
+      aria-label="Hubungi Daeng melalui WhatsApp"
+      ><svg class="icon"><use href="#wa" /></svg
+    ></a>
+    <script>
+      const messages = {
+        umum: "Halo Daeng! Saya ingin berkonsultasi mengenai layanan yang tersedia.",
+        parafrase:
+          "Halo Daeng! Saya ingin berkonsultasi tentang layanan parafrase dokumen.\nJenis dokumen: \nJumlah halaman/kata: \nTarget waktu: ",
+        revisi:
+          "Halo Daeng! Saya ingin berkonsultasi tentang layanan revisi dan penyuntingan.\nJenis dokumen: \nBagian yang perlu direvisi: \nTarget waktu: ",
+        ppt: "Halo Daeng! Saya ingin berkonsultasi tentang layanan desain PPT.\nTopik presentasi: \nJumlah slide: \nTarget waktu: ",
+      };
+      document.querySelectorAll("[data-wa]").forEach((a) => {
+        a.href =
+          "https://wa.me/6289519486851?text=" +
+          encodeURIComponent(messages[a.dataset.wa] || messages.umum);
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      });
+      const toggle = document.querySelector(".menu"),
+        nav = document.querySelector(".navlinks");
+      function closeMenu() {
+        nav.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Buka menu");
+      }
+      toggle.addEventListener("click", () => {
+        if (nav.classList.contains("open")) closeMenu();
+        else {
+          nav.classList.add("open");
+          toggle.setAttribute("aria-expanded", "true");
+          toggle.setAttribute("aria-label", "Tutup menu");
+        }
+      });
+      nav
+        .querySelectorAll("a")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenu();
+      });
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
